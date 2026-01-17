@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sanna</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Lora:ital,wght@1,400&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #ffafbd;
+            --dark-pink: #ff4d6d;
+            --soft-white: #fffafa;
+        }
+
+        body {
+            background: linear-gradient(to bottom, #fff1f2, #ffffff);
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            color: #444;
+            overflow-x: hidden;
+        }
+
+        /* Floating Hearts Background */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            color: var(--dark-pink);
+            opacity: 0.6;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Hero Section */
+        header {
+            height: 80vh;
+            background: linear-gradient(rgba(255,175,189,0.5), rgba(255,77,109,0.3)), url('pic1.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-text h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 6rem;
+            color: white;
+            margin: 0;
+            text-shadow: 4px 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .hero-text p {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        /* Message Box */
+        .message-section {
+            max-width: 800px;
+            margin: -100px auto 60px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 50px;
+            border-radius: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        .romantic-text {
+            font-family: 'Lora', serif;
+            font-size: 1.25rem;
+            line-height: 2;
+            color: #333;
+            font-style: italic;
+            white-space: pre-line;
+            text-align: left;
+        }
+
+        /* Photo Gallery */
+        .gallery {
+            max-width: 1200px;
+            margin: 0 auto 100px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            padding: 20px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 25px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            transition: all 0.5s ease;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.03) translateY(-10px);
+            box-shadow: 0 25px 50px rgba(255,77,109,0.2);
+        }
+
+        footer {
+            padding: 80px;
+            background: #fff;
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: var(--dark-pink);
+        }
+
+        @media (max-width: 768px) {
+            .hero-text h1 { font-size: 3.5rem; }
+            .message-section { margin: -50px 20px 40px; padding: 30px; }
+            .romantic-text { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-container" id="hearts"></div>
+
+    <header>
+        <div class="hero-text">
+            <h1>Happy Birthday, Sanna!</h1>
+            <p>Today, the stars align for you.</p>
+        </div>
+    </header>
+
+    <div class="message-section">
+        <div class="romantic-text">
+            Happy Birthday. They say the stars align only a few times in a hundred years, but I feel that cosmic luck pull every day with you. You are the soft gold of a sunrise and the steady calm of the moon, a rare melody that my heart has finally learned to sing.
+
+            To watch you move through the world is to watch poetry in motion. You carry with you a grace that does not merely fill a room but transforms it. You are the prose which gave meaning to my story during the quiet chapters and the crescendo during the loud, joyous moments.
+
+            A special day when the breeze may carry your cares away and the earth rise up to greet each step you take. May your year be a tapestry woven with threads of laughter, discovery, and the kind of peace that settles deep in the soul.
+
+            You are my anchor and my horizon, the place where I am most myself. Thank you for choosing to share your light with me. Today, and every day that follows, I am hopelessly, beautifully yours.
+
+            Sanna, happy birthday, my love. ❤️
+        </div>
+    </div>
+
+    <div class="gallery">
+        <img src="pic1.jpeg" alt="Sanna 1">
+        <img src="pic2.jpeg" alt="Sanna 2">
+        <img src="pic3.jpeg" alt="Sanna 3">
+        <img src="pic4.jpeg" alt="Sanna 4">
+    </div>
+
+    <footer>Forever & Always Yours</footer>
+
+    <script>
+        // Create falling hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            
+            document.getElementById('hearts').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
